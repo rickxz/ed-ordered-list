@@ -70,7 +70,6 @@ int insert(t_ordered_list* lista, int x) {
         }
         lista->items = novos_items;
         lista->max *= 2;
-        printf("debug: cresceu para %d\n", lista->max);
     }
     int index;
     search(lista, x, &index);

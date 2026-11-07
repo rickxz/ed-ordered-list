@@ -1,4 +1,15 @@
 // Herick Victor Rodrigues | SC3038904
+/*
+Perguntas
+
+1. Quais são os pontos fortes e fracos de uma lista ordenada? Justifique.
+
+O ponto forte principal é que como a lista está sempre ordenada, a busca pode ser realizada em O(log N) por meio de busca binária. O ponto fraco é o custo de manter a ordem, visto que no INSERT a posição de inserção deve ser encontrada por meio de busca binária, e inserir no começo/meio da lista requer a realocação de todos os elementos, o que significa que para inserção temos uma operação O(log N) + O(N), o que torna a complexidade de tempo geral da inserção O(N).
+
+2. Qual estratégia foi usada para aumentar a memória quando o usuário insere mais itens do que o espaço alocado?
+
+Quando a lista enche, defini um fator de crescimento para dobrar o tamanho da lista. Nesse caso, escolhi dobrar porque é a implementação usada em outras linguagens de programação (como Java se não me engano) e também porque a complexidade amortizada da inserção em relação ao crescimento fica O(1). O realloc copia os N elementos, que é uma operação O(N), mas como a capacidade dobra ele só acontece depois de N novas inserções, então o custo da cópia dividido entre essas inserções é constante. Se crescêssemos de 1 em 1, toda inserção com a lista cheia copiaria a lista inteira e o custo do crescimento por inserção seria O(N).
+*/
 #include<stdio.h>
 #include<stdlib.h>
 #include"ordered_list.h"

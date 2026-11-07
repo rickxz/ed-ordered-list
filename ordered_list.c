@@ -22,6 +22,7 @@ t_ordered_list* create_ordered_list(int max) {
 }
 
 void destroy_ordered_list(t_ordered_list* lista) {
+    free(lista->items);
     free(lista);
 }
 

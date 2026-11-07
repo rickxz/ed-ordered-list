@@ -13,6 +13,20 @@ int main(int argc, char const *argv[]) {
     }
     print_list(lista);
     printf("size %d, capacity %d\n", size(lista), capacity(lista));
+
+    int index;
+    if (search(lista, 40, &index)) {
+        printf("40 está no índice %d\n", index);
+    }
+    remove_value(lista, 10);
+    int x;
+    remove_at(lista, 0, &x);
+    printf("removido do começo: %d\n", x);
+    get_min(lista, &x);
+    printf("menor: %d\n", x);
+    get_max(lista, &x);
+    printf("maior: %d\n", x);
+    print_list(lista);
     destroy_ordered_list(lista);
     return 0;
 }

@@ -46,6 +46,21 @@ int is_full(t_ordered_list* lista) {
     return lista->n == lista->max;
 }
 
+int search(t_ordered_list* lista, int x, int *index) {
+    int inicio = 0;
+    int fim = lista->n;
+    while (inicio < fim) {
+        int meio = (inicio + fim) / 2;
+        if (lista->items[meio] < x) {
+            inicio = meio + 1;
+        } else {
+            fim = meio;
+        }
+    }
+    *index = inicio;
+    return inicio < lista->n && lista->items[inicio] == x;
+}
+
 int insert(t_ordered_list* lista, int x) {
     if (is_full(lista)) {
         // o realloc devolve NULL se falhar, e guardar direto em items perderia o vetor antigo
@@ -73,6 +88,42 @@ int insert(t_ordered_list* lista, int x) {
     lista->items[inicio] = x;
     lista->n++;
     return 1;
+}
+
+int get(t_ordered_list* lista, int index, int *x) {
+    if (index < 0 || index >= lista->n) {
+        return 0;
+    }
+    *x = lista->items[index];
+    return 1;
+}
+
+int get_min(t_ordered_list* lista, int *x) {
+    return get(lista, 0, x);
+}
+
+int get_max(t_ordered_list* lista, int *x) {
+    return get(lista, lista->n - 1, x);
+}
+
+int remove_at(t_ordered_list* lista, int index, int *x) {
+    if (!get(lista, index, x)) {
+        return 0;
+    }
+    for (int i = index + 1; i < lista->n; i++) {
+        lista->items[i - 1] = lista->items[i];
+    }
+    lista->n--;
+    return 1;
+}
+
+int remove_value(t_ordered_list* lista, int x) {
+    int index;
+    int removido;
+    if (!search(lista, x, &index)) {
+        return 0;
+    }
+    return remove_at(lista, index, &removido);
 }
 
 void print_list(t_ordered_list* lista) {

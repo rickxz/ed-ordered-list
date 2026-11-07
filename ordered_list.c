@@ -72,20 +72,12 @@ int insert(t_ordered_list* lista, int x) {
         lista->max *= 2;
         printf("debug: cresceu para %d\n", lista->max);
     }
-    int inicio = 0;
-    int fim = lista->n;
-    while (inicio < fim) {
-        int meio = (inicio + fim) / 2;
-        if (lista->items[meio] < x) {
-            inicio = meio + 1;
-        } else {
-            fim = meio;
-        }
-    }
-    for (int i = lista->n; i > inicio; i--) {
+    int index;
+    search(lista, x, &index);
+    for (int i = lista->n; i > index; i--) {
         lista->items[i] = lista->items[i - 1];
     }
-    lista->items[inicio] = x;
+    lista->items[index] = x;
     lista->n++;
     return 1;
 }
